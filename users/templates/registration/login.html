@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4 col-md-6">
+    <h2>Bejelentkezés</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Belépés</button>
+    </form>
+</div>
+{% endblock %}

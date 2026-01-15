@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Munkatársaink</h1>
+
+    <div class="row">
+        {% for m in munkatarsak %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                {% if m.foto %}
+                <img src="{{ m.foto.url }}" class="card-img-top" alt="{{ m.nev }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ m.nev }}</h5>
+                    <p class="card-text">{{ m.beosztas }}</p>
+                    {% if m.email %}
+                    <p class="card-text"><small>{{ m.email }}</small></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Még nincsenek munkatársak rögzítve.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

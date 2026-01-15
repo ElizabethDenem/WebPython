@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4 col-md-8">
+    <h1>Licitálás: {{ mutargy.megnevezes }}</h1>
+
+    <p>Kategória: {{ mutargy.get_kategoria_display }}</p>
+    <p>Induló ár: {{ mutargy.indulo_ar }} Ft</p>
+
+    {% if mutargy.aukcio_lezarva %}
+    <div class="alert alert-info">
+        Az aukció lezárult.
+        {% if mutargy.jelenlegi_vevo %}
+        Nyertes: <strong>{{ mutargy.jelenlegi_vevo.username }}</strong>,
+        végső ár: <strong>{{ mutargy.aktualis_ar }} Ft</strong>.
+        {% else %}
+        Nem érkezett érvényes licit.
+        {% endif %}
+    </div>
+    {% else %}
+    <p>Aktuális ár: {{ mutargy.aktualis_ar|default:mutargy.indulo_ar }} Ft</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Licit küldése</button>
+    </form>
+    {% endif %}
+
+    <a href="{% url 'mutargyak' %}" class="btn btn-link mt-3">Vissza a műtárgyakhoz</a>
+</div>
+{% endblock %}

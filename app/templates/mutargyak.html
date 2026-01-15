@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Aukcióra meghirdetett műtárgyak</h1>
+
+    <table class="table table-striped mt-3 align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Kép</th>
+                <th>Megnevezés</th>
+                <th>Kategória</th>
+                <th>Induló ár (Ft)</th>
+                <th>Árverés ideje</th>
+                <th>Műveletek</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in mutargyak %}
+            <tr>
+                <td style="width:120px">
+                    {% if t.kep %}
+                    <img src="{{ t.kep.url }}" alt="{{ t.megnevezes }}" class="img-thumbnail" style="max-width:100px;">
+                    {% else %}
+                    <span class="text-muted">Nincs kép</span>
+                    {% endif %}
+                </td>
+                <td>{{ t.megnevezes }}</td>
+                <td>{{ t.get_kategoria_display }}</td>
+                <td>{{ t.indulo_ar }}</td>
+                <td>{{ t.arveres_ideje }}</td>
+                <td>
+                    {% if t.aukcio_lezarva %}
+                    <span class="badge bg-secondary">Lezárt</span><br>
+                    {% if t.jelenlegi_vevo %}
+                    <small>
+                        Nyertes: {{ t.jelenlegi_vevo.username }}<br>
+                        Ár: {{ t.aktualis_ar }} Ft
+                    </small>
+                    {% else %}
+                    <small>Nem érkezett licit.</small>
+                    {% endif %}
+
+                    {% elif t.aukcio_aktiv %}
+                    <a href="{% url 'licitalas' t.id %}" class="btn btn-sm btn-success mb-1">
+                        Licitálok
+                    </a>
+                    {% if is_arverezo %}
+                    <a href="{% url 'aukcio_lezarasa' t.id %}" class="btn btn-sm btn-danger mb-1">
+                        Lezárás
+                    </a>
+                    {% endif %}
+
+                    {% else %}
+                    {% if is_arverezo %}
+                    <a href="{% url 'aukcio_inditasa' t.id %}" class="btn btn-sm btn-primary mb-1">
+                        Aukció indítása
+                    </a>
+                    {% else %}
+                    <span class="text-muted">Még nincs elindítva</span>
+                    {% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Jelenleg nincs meghirdetett műtárgy.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <nav aria-label="Oldalak">
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1">&laquo;</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">&lsaquo;</a>
+            </li>
+            {% endif %}
+
+            <li class="page-item active">
+                <span class="page-link">
+                    Oldal {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">&rsaquo;</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">&raquo;</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+{% endblock %}

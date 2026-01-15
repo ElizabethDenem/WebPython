@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Korábbi vélemények</h1>
+
+    {% for v in velemenyek %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <h5 class="card-title">{{ v.nev }}</h5>
+            {% if v.email %}
+            <h6 class="card-subtitle mb-2 text-muted">{{ v.email }}</h6>
+            {% endif %}
+            <p class="card-text">{{ v.uzenet }}</p>
+            <small class="text-muted">{{ v.kuldes_datuma }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <p>Még nem érkezett vélemény.</p>
+    {% endfor %}
+</div>
+{% endblock %}

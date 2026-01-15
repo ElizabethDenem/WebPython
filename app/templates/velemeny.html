@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4 col-md-8">
+    <h1>Vélemény küldése</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Küldés</button>
+    </form>
+</div>
+{% endblock %}
